@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-surface: #1e293b;
+  --color-surface-dark: #0f172a;
+  --color-surface-border: #334155;
+  --color-accent: #6366f1;
+  --color-accent-hover: #818cf8;
+  --color-accent-muted: #4f46e5;
+  --color-gain: #22c55e;
+  --color-loss: #ef4444;
+}
+
+/* ===== Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply bg-white text-slate-900;
+}
+
+.dark body {
+  @apply bg-surface-dark text-slate-100;
+}
+
+/* ===== Tabular Nums for Price Elements ===== */
+.tabular-nums,
+[data-price],
+.price {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ===== Scrollbar Styling ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* ===== Animations ===== */
+@keyframes pulse-gain {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(34, 197, 94, 0.1); }
+}
+
+@keyframes pulse-loss {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(239, 68, 68, 0.1); }
+}
+
+.animate-pulse-gain {
+  animation: pulse-gain 0.6s ease-in-out;
+}
+
+.animate-pulse-loss {
+  animation: pulse-loss 0.6s ease-in-out;
+}
+
+/* ===== Glass Card ===== */
+.glass-card {
+  @apply backdrop-blur-xl border border-slate-200;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.dark .glass-card {
+  @apply border-surface-border;
+  background: rgba(30, 41, 59, 0.6);
+}
+
+/* ===== Gradient Text ===== */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  background-image: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+}
+
+/* ===== Active Nav Item ===== */
+.nav-active {
+  @apply bg-accent/10 text-accent border-accent;
+}
+
+/* ===== Transition Defaults ===== */
+.transition-default {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+/* ===== Marquee Animation ===== */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+.marquee-fast {
+  animation-duration: 20s;
+}
+
+.marquee-slow {
+  animation-duration: 45s;
+}
+
+/* ===== News Ticker ===== */
+@keyframes news-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.news-ticker {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.news-ticker-content {
+  display: inline-flex;
+  animation: news-scroll 60s linear infinite;
+}
+
+/* ===== Price Flash ===== */
+@keyframes flash-green {
+  0% { color: inherit; }
+  25% { color: #22c55e; text-shadow: 0 0 8px rgba(34,197,94,0.3); }
+  100% { color: inherit; }
+}
+
+@keyframes flash-red {
+  0% { color: inherit; }
+  25% { color: #ef4444; text-shadow: 0 0 8px rgba(239,68,68,0.3); }
+  100% { color: inherit; }
+}
+
+.flash-green {
+  animation: flash-green 0.6s ease-out;
+}
+
+.flash-red {
+  animation: flash-red 0.6s ease-out;
+}
+
+/* ===== Toggle Switch ===== */
+.toggle-switch {
+  @apply relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out;
+  background-color: #475569;
+}
+
+.toggle-switch[data-checked="true"] {
+  background-color: #6366f1;
+}
+
+.toggle-knob {
+  @apply inline-block h-5 w-5 rounded-full bg-white shadow-lg transform transition-transform duration-200 ease-in-out;
+  transform: translateX(0);
+}
+
+.toggle-switch[data-checked="true"] .toggle-knob {
+  transform: translateX(20px);
+}
+
+/* ===== Modal Overlay ===== */
+.modal-overlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  @apply rounded-2xl p-6 max-w-md w-full mx-4;
+  background: white;
+}
+
+.dark .modal-content {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+/* ===== Recharts Customization ===== */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #334155;
+  stroke-opacity: 0.3;
+}
+
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+/* ===== Price Flash Background (AnimatedPrice) ===== */
+@keyframes price-bg-flash-up {
+  0% { background-color: transparent; }
+  20% { background-color: rgba(34, 197, 94, 0.2); }
+  100% { background-color: transparent; }
+}
+
+@keyframes price-bg-flash-down {
+  0% { background-color: transparent; }
+  20% { background-color: rgba(239, 68, 68, 0.2); }
+  100% { background-color: transparent; }
+}
+
+.price-flash-up {
+  animation: price-bg-flash-up 0.6s ease-out;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+.price-flash-down {
+  animation: price-bg-flash-down 0.6s ease-out;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+/* ===== Sidebar Active Border ===== */
+.sidebar-link-active {
+  position: relative;
+}
+
+.sidebar-link-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: #6366f1;
+  border-radius: 0 4px 4px 0;
+  animation: border-slide-in 0.2s ease-out;
+}
+
+@keyframes border-slide-in {
+  0% { height: 0; opacity: 0; }
+  100% { height: 60%; opacity: 1; }
+}
+
+/* ===== Micro-interactions ===== */
+.hover-lift {
+  @apply transition-all duration-150;
+}
+
+.hover-lift:hover {
+  transform: scale(1.01);
+}
+
+.btn-press {
+  @apply transition-transform duration-100;
+}
+
+.btn-press:active {
+  transform: scale(0.95);
+}
+
+/* ===== Skeleton Shimmer ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.05) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
